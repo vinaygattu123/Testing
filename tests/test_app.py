@@ -28,6 +28,23 @@ def test_storefront_is_served(client):
     assert "Everyday, considered." in response.text
 
 
+def test_sentry_debug_endpoint_is_disabled_by_default(client, monkeypatch):
+    monkeypatch.delenv("SENTRY_DEBUG", raising=False)
+
+    response = client.get("/sentry-debug")
+
+    assert response.status_code == 404
+
+
+def test_sentry_debug_endpoint_raises_when_opted_in(client, monkeypatch):
+    monkeypatch.setenv("SENTRY_DEBUG", "true")
+    non_raising_client = TestClient(storefront_app.app, raise_server_exceptions=False)
+
+    response = non_raising_client.get("/sentry-debug")
+
+    assert response.status_code == 500
+
+
 def test_checkout_is_unavailable_and_preserves_cart(client):
     add_response = client.post(
         "/cart/items",

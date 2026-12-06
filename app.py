@@ -119,6 +119,13 @@ def list_products() -> list[dict]:
     return PRODUCTS
 
 
+@app.get("/sentry-debug")
+def sentry_debug_endpoint() -> None:
+    if os.getenv("SENTRY_DEBUG", "").lower() != "true":
+        raise HTTPException(status_code=404, detail="Not found")
+    1 / 0
+
+
 @app.get("/cart")
 def get_cart(request: Request, response: Response) -> dict:
     return _cart_details(_cart_for(request, response))

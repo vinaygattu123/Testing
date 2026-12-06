@@ -26,3 +26,8 @@ than allowing malformed requests to produce an unhandled server exception. The
 `SAVE10` is recognized as a promo code, but checkout currently returns HTTP 503
 to demonstrate an unavailable checkout. The cart is preserved, and no order is
 placed.
+
+To verify Sentry reporting, temporarily set `SENTRY_DEBUG=true` in the
+environment and request `/sentry-debug`. This endpoint raises an unhandled
+exception to generate a Sentry event. Remove or unset `SENTRY_DEBUG` after
+verification; the endpoint returns 404 when the flag is off.
