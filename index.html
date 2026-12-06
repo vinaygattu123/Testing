@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Common Goods — Thoughtful things for everyday life</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2925;
+      --muted: #68716c;
+      --paper: #f5f4f0;
+      --card: #fffefa;
+      --line: #dedfd8;
+      --green: #2f5947;
+      --red: #9e3327;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    header {
+      height: 76px;
+      padding: 0 clamp(22px, 6vw, 88px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+    .brand {
+      color: var(--ink);
+      font: 700 25px Georgia, "Times New Roman", serif;
+      letter-spacing: -1.2px;
+      text-decoration: none;
+    }
+    .brand span { color: #c44736; }
+    .header-note { color: var(--muted); font-size: 13px; }
+    main { width: min(1120px, calc(100% - 44px)); margin: 0 auto; padding: 54px 0 80px; }
+    .intro { margin-bottom: 32px; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    h1 { margin: 0; font-size: clamp(42px, 7vw, 68px); letter-spacing: -.055em; line-height: 1; }
+    .intro p:last-child { color: var(--muted); line-height: 1.65; }
+    .shop-layout { display: grid; grid-template-columns: minmax(0, 1fr) 315px; gap: 24px; align-items: start; }
+    .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .product, .cart {
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .product-art {
+      display: grid;
+      min-height: 190px;
+      place-items: center;
+      color: rgba(29, 41, 37, .7);
+      font: 100px Georgia, serif;
+    }
+    .product-copy { padding: 18px; }
+    .category {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .product h2 { margin: 0; font-size: 22px; }
+    .description { min-height: 60px; margin: 9px 0 14px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .price { font-size: 14px; font-weight: 750; }
+    .button {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 2px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .button:hover { background: #234637; }
+    .button:disabled { cursor: wait; opacity: .65; }
+    .cart { position: sticky; top: 20px; padding: 22px; }
+    .cart h2 { margin: 0 0 18px; font-size: 26px; }
+    .cart-empty { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .cart-items { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
+    .cart-item { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
+    .cart-item small { display: block; margin-top: 4px; color: var(--muted); }
+    .remove {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      text-decoration: underline;
+    }
+    .subtotal { display: flex; justify-content: space-between; margin: 20px 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 750; }
+    .promo-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 11px; }
+    .promo-input { width: 100%; height: 40px; padding: 0 10px; border: 1px solid var(--line); background: white; }
+    .checkout { width: 100%; margin-top: 12px; }
+    .message { min-height: 20px; margin: 12px 0 0; color: var(--red); font-size: 12px; line-height: 1.5; }
+    .message.success { color: var(--green); }
+    footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    @media (max-width: 760px) {
+      header { height: 66px; }
+      .header-note { display: none; }
+      main { padding-top: 36px; }
+      .shop-layout { grid-template-columns: 1fr; }
+      .cart { position: static; grid-row: 1; }
+    }
+    @media (max-width: 520px) {
+      .products { grid-template-columns: 1fr; }
+      .product-art { min-height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="Common Goods home">common<span>.</span>goods</a>
+    <span class="header-note">Thoughtful things for everyday life</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Good things, made to last</p>
+      <h1>Everyday, considered.</h1>
+      <p>Useful objects with a little more care in every detail.</p>
+    </section>
+    <div class="shop-layout">
+      <section id="products" class="products" aria-label="Product catalog"></section>
+      <aside class="cart" aria-label="Shopping cart">
+        <h2>Your bag <span id="item-count">(0)</span></h2>
+        <p id="cart-empty" class="cart-empty">Your cart is waiting for something good.</p>
+        <ul id="cart-items" class="cart-items"></ul>
+        <div class="subtotal"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <label class="promo-label" for="promo-code">Promo code</label>
+        <input id="promo-code" class="promo-input" type="text" autocomplete="off" placeholder="Try SAVE10">
+        <button id="checkout" class="button checkout" type="button" disabled>Checkout</button>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+    <footer>© 2026 Common Goods. Made for the everyday.</footer>
+  </main>
+  <script>
+    const productsEl = document.querySelector("#products");
+    const cartItemsEl = document.querySelector("#cart-items");
+    const messageEl = document.querySelector("#message");
+
+    function money(cents) {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
+    }
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...options.headers },
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Something went wrong. Please try again.");
+      return result;
+    }
+
+    function showMessage(text, success = false) {
+      messageEl.textContent = text;
+      messageEl.classList.toggle("success", success);
+    }
+
+    async function refreshCart() {
+      const cart = await request("/cart");
+      document.querySelector("#item-count").textContent = `(${cart.item_count})`;
+      document.querySelector("#subtotal").textContent = money(cart.subtotal_cents);
+      document.querySelector("#cart-empty").hidden = cart.items.length > 0;
+      document.querySelector("#checkout").disabled = cart.items.length === 0;
+      cartItemsEl.replaceChildren();
+
+      for (const item of cart.items) {
+        const row = document.createElement("li");
+        row.className = "cart-item";
+        const info = document.createElement("span");
+        info.append(document.createTextNode(item.name));
+        const quantity = document.createElement("small");
+        quantity.textContent = `Qty ${item.quantity}`;
+        info.append(quantity);
+        const actions = document.createElement("span");
+        actions.textContent = money(item.line_total_cents);
+        const remove = document.createElement("button");
+        remove.className = "remove";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", async () => {
+          try {
+            await request(`/cart/items/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+            await refreshCart();
+            showMessage("");
+          } catch (error) {
+            showMessage(error.message);
+          }
+        });
+        actions.append(document.createElement("br"), remove);
+        row.append(info, actions);
+        cartItemsEl.append(row);
+      }
+    }
+
+    async function loadProducts() {
+      const products = await request("/products");
+      for (const product of products) {
+        const card = document.createElement("article");
+        card.className = "product";
+        const art = document.createElement("div");
+        art.className = "product-art";
+        art.style.backgroundColor = product.color;
+        art.setAttribute("aria-hidden", "true");
+        art.textContent = product.symbol;
+        const copy = document.createElement("div");
+        copy.className = "product-copy";
+        const category = document.createElement("p");
+        category.className = "category";
+        category.textContent = product.category;
+        const name = document.createElement("h2");
+        name.textContent = product.name;
+        const description = document.createElement("p");
+        description.className = "description";
+        description.textContent = product.description;
+        const bottom = document.createElement("div");
+        bottom.className = "product-bottom";
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = money(product.price_cents);
+        const add = document.createElement("button");
+        add.className = "button";
+        add.type = "button";
+        add.textContent = "Add to bag";
+        add.addEventListener("click", async () => {
+          add.disabled = true;
+          try {
+            await request("/cart/items", {
+              method: "POST",
+              body: JSON.stringify({ product_id: product.id, quantity: 1 }),
+            });
+            await refreshCart();
+            showMessage(`${product.name} added to your bag.`, true);
+          } catch (error) {
+            showMessage(error.message);
+          } finally {
+            add.disabled = false;
+          }
+        });
+        bottom.append(price, add);
+        copy.append(category, name, description, bottom);
+        card.append(art, copy);
+        productsEl.append(card);
+      }
+    }
+
+    document.querySelector("#checkout").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      showMessage("");
+      try {
+        const promoCode = document.querySelector("#promo-code").value.trim();
+        const order = await request("/checkout", {
+          method: "POST",
+          body: JSON.stringify({ promo_code: promoCode || null }),
+        });
+        await refreshCart();
+        const saved = order.discount_cents ? ` You saved ${money(order.discount_cents)}.` : "";
+        showMessage(`Order ${order.order_id.slice(0, 8)} placed. Total: ${money(order.total_cents)}.${saved}`, true);
+        document.querySelector("#promo-code").value = "";
+      } catch (error) {
+        showMessage(error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    Promise.all([loadProducts(), refreshCart()]).catch((error) => showMessage(error.message));
+  </script>
+</body>
+</html>
